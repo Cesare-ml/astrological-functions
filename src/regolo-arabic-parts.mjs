@@ -877,3 +877,26 @@ export function calculateRegoloArabicParts(input) {
     abumashar:Object.freeze(getPartiArabeAbuMashar(chart,'current',diurno).map(filter))
   });
 }
+
+/** Resolve Regolo's returned offsets using the supplied chart facts, not renderer state. */
+export function calculateRegoloArabicPartPositions(input) {
+  const parts=calculateRegoloArabicParts(input);
+  const axes={ascendant:input.ascendantDeg,ds:mod360(input.ascendantDeg+180),
+    mc:input.mcDeg,ic:mod360(input.mcDeg+180)};
+  const resolve=part=>{
+    const id=part.nomePianetaHighlight;
+    let reference;
+    if (id.startsWith('LNG-')) {
+      const literal=id.slice(4);
+      reference=literal.trim() ? Number(literal) : NaN;
+    } else if (id.startsWith('ASSE-')) reference=axes[id.slice(5)];
+    else if (id==='MC') reference=axes.mc;
+    // The legacy night "compravendita" formula emits the uppercase spelling.
+    else if (id==='DAIMON') reference=input.planets.Daimon;
+    else reference=Object.hasOwn(input.planets,id) ? input.planets[id] : undefined;
+    return Number.isFinite(reference) ? Object.freeze({...part,longitude:mod360(reference+part.lngOffs)}) : null;
+  };
+  const positions=list=>Object.freeze(list.map(resolve).filter(Boolean));
+  return Object.freeze({essenziali:positions(parts.essenziali),
+    abumashar:Object.freeze(parts.abumashar.map(positions))});
+}

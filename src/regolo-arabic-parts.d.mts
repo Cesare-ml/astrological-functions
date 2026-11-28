@@ -11,3 +11,8 @@ export function calculateRegoloArabicParts(input:RegoloArabicPartsInput):Readonl
   essenziali:readonly RegoloPart[];
   abumashar:readonly (readonly RegoloPart[])[];
 }>;
+export type RegoloPartPosition=RegoloPart & Readonly<{longitude:number}>;
+export function calculateRegoloArabicPartPositions(input:RegoloArabicPartsInput):Readonly<{
+  essenziali:readonly RegoloPartPosition[];
+  abumashar:readonly (readonly RegoloPartPosition[])[];
+}>;
