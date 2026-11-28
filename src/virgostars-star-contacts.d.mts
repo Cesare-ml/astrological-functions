@@ -4,3 +4,5 @@ export type StellarContactInput=Readonly<{
 }>;
 export type StellarContactResult=Readonly<{conjunctions:readonly string[];axis:'AS'|'DS'|null}>;
 export function calculateVirgoStarsStarContacts(input:StellarContactInput):StellarContactResult;
+export type StudioStellarContactResult=Readonly<{conjunctions:readonly string[];axis:'AS'|'DS'|'MC'|'IC'|null}>;
+export function calculateVirgoStarsStudioStarContacts(input:StellarContactInput):StudioStellarContactResult;
