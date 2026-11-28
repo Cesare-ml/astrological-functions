@@ -125,6 +125,10 @@
       "types": "./src/virgostars-star-contacts.d.mts",
       "import": "./src/virgostars-star-contacts.mjs"
     },
+    "./virgostars-kleroi": {
+      "types": "./src/virgostars-kleroi.d.mts",
+      "import": "./src/virgostars-kleroi.mjs"
+    },
     "./regolo-arabic-parts": {
       "types": "./src/regolo-arabic-parts.d.mts",
       "import": "./src/regolo-arabic-parts.mjs"
