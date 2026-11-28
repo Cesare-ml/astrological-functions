@@ -67,7 +67,9 @@ function git(checkout, ...args) {
 export function verifyNativeAddonPreflight(options) {
   const checkout = realpathSync(options.checkout);
   const root = realpathSync(git(checkout, 'rev-parse', '--show-toplevel'));
-  if (root !== checkout) {
+  // Git may return the same Windows path with different capitalization.
+  // path.relative preserves the platform's path equality rules after realpath.
+  if (path.relative(root, checkout) !== '') {
     throw new Error('E_NATIVE_SMOKE_CHECKOUT: --checkout must be the Git repository root');
   }
   const actualCommit = git(checkout, 'rev-parse', 'HEAD').toLowerCase();
