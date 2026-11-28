@@ -14,7 +14,7 @@ const installed = join(scratch, 'node_modules', 'astrological-functions');
 mkdirSync(join(installed, 'src'), { recursive: true });
 copyFileSync(join(repositoryRoot, 'package.json'), join(installed, 'package.json'));
 for (const name of [
-  'index.mjs',
+  'index.mjs', 'planetary-hours.mjs',
   'declination-contacts.mjs', 'declination-contacts.d.mts',
   'sourced-declination-contacts.mjs', 'sourced-declination-contacts.d.mts',
   'declination-provider-gate.mjs', 'declination-provider-gate.d.mts',
